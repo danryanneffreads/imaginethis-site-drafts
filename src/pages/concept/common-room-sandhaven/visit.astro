@@ -1,0 +1,238 @@
+---
+// src/pages/concept/common-room-sandhaven/visit.astro
+import CommonRoomLayout from "../../../layouts/CommonRoomLayout.astro";
+import { rooms } from "../../../data/rooms";
+
+const sortedByPrice = [...rooms].sort((a, b) => a.priceFrom - b.priceFrom);
+---
+<CommonRoomLayout
+  title="Plan Your Visit"
+  description="Rates, hours, and how to get to The Common Room at Sandhaven. We're open year-round."
+>
+  <!-- Hero -->
+  <section class="py-20 md:py-28">
+    <div class="container-wide max-w-3xl">
+      <p class="text-eyebrow mb-4">Visit</p>
+      <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-semibold text-stone-900 leading-[1.05] mb-6">
+        Plan your stay.
+      </h1>
+      <p class="text-lg md:text-xl text-stone-700 leading-relaxed">
+        We're a small inn with five rooms. The calendar is close. If you'd
+        like to stay, the easiest way is to write to us with the dates you
+        have in mind.
+      </p>
+    </div>
+  </section>
+
+  <!-- Rates -->
+  <section class="py-16 md:py-20 border-t border-stone-200">
+    <div class="container-wide">
+      <div class="max-w-3xl">
+        <p class="text-eyebrow mb-4">Rates</p>
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold text-stone-900 leading-tight mb-8">
+          From $175 to $285 a night.
+        </h2>
+        <p class="text-stone-700 leading-relaxed mb-10">
+          Rates vary by room and by season. Two-night minimum on weekends.
+          Three-night minimum on holiday weekends. Breakfast is included.
+        </p>
+        <div class="border border-stone-200 rounded-lg overflow-hidden bg-white">
+          <table class="w-full text-left">
+            <thead class="bg-stone-100/80 text-stone-600 text-sm">
+              <tr>
+                <th class="px-5 py-3 font-medium">Room</th>
+                <th class="px-5 py-3 font-medium text-right">From</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sortedByPrice.map((room) => (
+                <tr class="border-t border-stone-200">
+                  <td class="px-5 py-4">
+                    <a
+                      href={`/concept/common-room-sandhaven/rooms/${room.slug}/`}
+                      class="font-serif text-lg text-stone-900 hover:text-[var(--color-forest-800)]"
+                    >
+                      {room.name}
+                    </a>
+                    <p class="text-xs text-stone-500 italic">
+                      after the song by {room.artist}
+                    </p>
+                  </td>
+                  <td class="px-5 py-4 text-right font-medium text-stone-900 whitespace-nowrap">
+                    ${room.priceFrom}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours -->
+  <section class="py-16 md:py-20 border-t border-stone-200 bg-stone-100/60">
+    <div class="container-wide">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl">
+        <div>
+          <p class="text-eyebrow mb-4">Hours</p>
+          <h2 class="font-serif text-2xl md:text-3xl font-semibold text-stone-900 leading-tight mb-6">
+            Year-round. We're not seasonal.
+          </h2>
+          <dl class="space-y-3 text-stone-700">
+            <div class="grid grid-cols-[10rem_1fr] gap-4">
+              <dt class="text-stone-500">Check-in</dt>
+              <dd>3:00 pm – 7:00 pm (later by arrangement)</dd>
+            </div>
+            <div class="grid grid-cols-[10rem_1fr] gap-4">
+              <dt class="text-stone-500">Check-out</dt>
+              <dd>11:00 am</dd>
+            </div>
+            <div class="grid grid-cols-[10rem_1fr] gap-4">
+              <dt class="text-stone-500">Breakfast</dt>
+              <dd>8:00 am – 10:00 am</dd>
+            </div>
+            <div class="grid grid-cols-[10rem_1fr] gap-4">
+              <dt class="text-stone-500">Office hours</dt>
+              <dd>9:00 am – 7:00 pm, every day</dd>
+            </div>
+            <div class="grid grid-cols-[10rem_1fr] gap-4">
+              <dt class="text-stone-500">Closed</dt>
+              <dd>Never. The inn is open 365 days a year.</dd>
+            </div>
+          </dl>
+        </div>
+        <div>
+          <p class="text-eyebrow mb-4">Contact</p>
+          <h2 class="font-serif text-2xl md:text-3xl font-semibold text-stone-900 leading-tight mb-6">
+            Write, call, or stop by.
+          </h2>
+          <dl class="space-y-3 text-stone-700">
+            <div class="grid grid-cols-[8rem_1fr] gap-4">
+              <dt class="text-stone-500">Phone</dt>
+              <dd><a href="tel:+12345550199" class="hover:text-[var(--color-forest-800)]">(234) 555-0199</a></dd>
+            </div>
+            <div class="grid grid-cols-[8rem_1fr] gap-4">
+              <dt class="text-stone-500">Email</dt>
+              <dd><a href="mailto:hello@commonroomsandhaven.example" class="hover:text-[var(--color-forest-800)]">hello@commonroomsandhaven.example</a></dd>
+            </div>
+            <div class="grid grid-cols-[8rem_1fr] gap-4">
+              <dt class="text-stone-500">In person</dt>
+              <dd>412 Cedar Street, Sandhaven</dd>
+            </div>
+            <div class="grid grid-cols-[8rem_1fr] gap-4">
+              <dt class="text-stone-500">Mail</dt>
+              <dd>PO Box 142, Sandhaven, MI 49401</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Getting here -->
+  <section class="py-16 md:py-20 border-t border-stone-200">
+    <div class="container-wide max-w-3xl">
+      <p class="text-eyebrow mb-4">Getting here</p>
+      <h2 class="font-serif text-3xl md:text-4xl font-semibold text-stone-900 leading-tight mb-8">
+        How to find us.
+      </h2>
+      <div class="space-y-6 text-lg text-stone-700 leading-relaxed">
+        <p>
+          <strong class="text-stone-900">By car.</strong> Most of our guests
+          drive. We're two and a half hours from Chicago, four from Detroit,
+          and five from Minneapolis. The drive up the coast on M-22 is the
+          point; don't take the highway.
+        </p>
+        <p>
+          <strong class="text-stone-900">By air.</strong> The closest
+          commercial airport is in Traverse City (TVC), about an hour north.
+          We can pick you up by arrangement. The other option is Chicago
+          Midway or O'Hare, then the drive.
+        </p>
+        <p>
+          <strong class="text-stone-900">By train.</strong> Amtrak stops in
+          the next town south, and the drive from the station to us is about
+          forty minutes. We'll come get you.
+        </p>
+        <p>
+          <strong class="text-stone-900">Once you're here.</strong> Park in
+          the gravel lot behind the inn. The front door is on Cedar Street.
+          We don't have a sign — we have a lantern.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 md:py-20 border-t border-stone-200 bg-stone-100/60">
+    <div class="container-wide max-w-3xl">
+      <p class="text-eyebrow mb-4">FAQ</p>
+      <h2 class="font-serif text-3xl md:text-4xl font-semibold text-stone-900 leading-tight mb-10">
+        Questions we're often asked.
+      </h2>
+      <div class="space-y-8">
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-stone-900 mb-2">
+            Do you take children?
+          </h3>
+          <p class="text-stone-700 leading-relaxed">
+            We do, with a little planning. Come On Up to the House is the
+            room for a family. The others are best for grown-ups.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-stone-900 mb-2">
+            Do you take pets?
+          </h3>
+          <p class="text-stone-700 leading-relaxed">
+            We have a dog. Her name is Edith. We don't take other pets.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-stone-900 mb-2">
+            Is breakfast included?
+          </h3>
+          <p class="text-stone-700 leading-relaxed">
+            Always. Mary's, mostly. Coffee, eggs if you want them, toast,
+            fruit, the pastry from the bakery on Mill Street.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-stone-900 mb-2">
+            Can we host a small event?
+          </h3>
+          <p class="text-stone-700 leading-relaxed">
+            Sometimes. Write to us with what you have in mind. The whole inn
+            takes twelve; we'll talk about it.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-stone-900 mb-2">
+            What's your cancellation policy?
+          </h3>
+          <p class="text-stone-700 leading-relaxed">
+            Full refund up to fourteen days before your stay. Half refund up
+            to seven. After that, we keep it. We are a small inn.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 md:py-32 border-t border-stone-200">
+    <div class="container-wide max-w-2xl text-center">
+      <h2 class="font-serif text-3xl md:text-4xl font-semibold text-stone-900 leading-tight mb-6">
+        Ready to come?
+      </h2>
+      <p class="text-lg text-stone-700 leading-relaxed mb-10">
+        Write to us with the dates you have in mind and the kind of trip you
+        want to take. We'll write back the same day.
+      </p>
+      <a href="mailto:hello@commonroomsandhaven.example" class="btn-primary">
+        Write to us
+      </a>
+    </div>
+  </section>
+</CommonRoomLayout>

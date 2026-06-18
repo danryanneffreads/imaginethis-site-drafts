@@ -1,0 +1,118 @@
+---
+// src/pages/concept/common-room-sandhaven/our-town.astro
+import CommonRoomLayout from "../../../layouts/CommonRoomLayout.astro";
+import Placeholder from "../../../components/common-room/Placeholder.astro";
+import TownSpot from "../../../components/common-room/TownSpot.astro";
+import { townPicks } from "../../../data/town-picks";
+---
+<CommonRoomLayout
+  title="Our Town"
+  description="Sandhaven, Michigan, in the innkeepers' words. A small college town on Lake Michigan with a state university, a pier, and dunes fifteen minutes north."
+>
+  <!-- Hero -->
+  <section class="py-20 md:py-28">
+    <div class="container-wide max-w-3xl">
+      <p class="text-eyebrow mb-4">Our town, in our words</p>
+      <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-semibold text-stone-900 leading-[1.05] mb-8">
+        Sandhaven, on the lake.
+      </h1>
+      <p class="text-lg md:text-xl text-stone-700 leading-relaxed mb-6">
+        Sandhaven is a town of about twelve thousand people, give or take the
+        semester. The university is the largest thing on the map. The pier is
+        the second largest. The dunes, fifteen minutes north, are the third.
+      </p>
+      <p class="text-lg md:text-xl text-stone-700 leading-relaxed">
+        What follows is not a guidebook. It's the town, in our words. Take
+        what's useful. Leave the rest.
+      </p>
+    </div>
+  </section>
+
+  <!-- Town photo placeholder -->
+  <section class="pb-12 md:pb-16">
+    <div class="container-wide">
+      <Placeholder
+        label="Sandhaven — the pier at sunset, the bell tower above the trees"
+        aspect="cinema"
+      />
+    </div>
+  </section>
+
+  <!-- Long-form intro -->
+  <section class="py-20 md:py-28">
+    <div class="container-wide max-w-3xl">
+      <div class="prose-styling space-y-6 text-lg text-stone-700 leading-relaxed">
+        <p>
+          We moved here in 1996, before the coffee shop on Mill Street was a
+          coffee shop. We stayed for the books, the lake, and the fact that
+          nobody minds if you wear the same sweater three days in a row.
+        </p>
+        <p>
+          Sandhaven is the kind of town that gets under your skin. It has a
+          university, a state park, a working harbor, a small arts scene, and
+          the kind of weather that asks you to dress in layers. It is not
+          Aspen. It is not Telluride. It is not the Hamptons. It is a
+          midwestern college town with a beach, and the people who love it
+          love it for what it is, not what it isn't.
+        </p>
+        <p>
+          The economy runs on the university calendar. Things are lively in
+          the fall and the spring, quieter in the summer (the town empties;
+          the lake fills), and slower still in the winter (the town fills
+          again, briefly, with people who came for the holidays and stayed
+          because the snow is beautiful and the bars are warm).
+        </p>
+        <p>
+          The town is progressive in the way small college towns are
+          progressive — suspicious of the wrong people, generous with the
+          right ones, suspicious of the right people, generous with the
+          wrong ones, depending on the day. The bookstore leans left. The
+          hardware store leans libertarian. The bar is non-partisan. The
+          coffee shop is, in Mary's view, the only place in town that has
+          fully worked out its politics.
+        </p>
+        <p>
+          Below is the town, in our words. None of these are paid placements.
+          None of them are deals. They're the places we go on Sunday mornings,
+          the places we send our friends, the places we'd send you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The picks -->
+  <section class="py-20 md:py-28 border-t border-stone-200">
+    <div class="container-wide max-w-4xl">
+      <p class="text-eyebrow mb-3">The picks</p>
+      <h2 class="font-serif text-3xl md:text-4xl font-semibold text-stone-900 leading-tight mb-12">
+        Eight places, in order of how often we go.
+      </h2>
+      <div>
+        {townPicks.map((pick) => (
+          <TownSpot
+            number={pick.number}
+            title={pick.title}
+            category={pick.category}
+            body={pick.body}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="py-24 md:py-32 border-t border-stone-200 bg-stone-100/60">
+    <div class="container-wide max-w-2xl text-center">
+      <h2 class="font-serif text-2xl md:text-3xl font-semibold text-stone-900 leading-tight mb-6">
+        Come for a long weekend. Stay for the company.
+      </h2>
+      <p class="text-stone-700 leading-relaxed mb-8">
+        If you stay with us, we'll send you home with a list like this one,
+        only specific to whatever you're after. We keep good notes.
+      </p>
+      <a href="/concept/common-room-sandhaven/visit/" class="btn-primary">
+        Plan your visit
+      </a>
+    </div>
+  </section>
+</CommonRoomLayout>

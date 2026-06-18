@@ -1,0 +1,45 @@
+---
+// src/components/common-room/Placeholder.astro
+// A clearly-labeled photo placeholder for missing imagery.
+// When real images land, swap this for <img src="..."> in the same slot.
+interface Props {
+  label: string;
+  aspect?: "square" | "portrait" | "landscape" | "wide" | "tall" | "cinema";
+  rounded?: "sm" | "md" | "lg" | "xl" | "none";
+  class?: string;
+}
+
+const {
+  label,
+  aspect = "landscape",
+  rounded = "lg",
+  class: className = "",
+} = Astro.props;
+
+const aspectClass = {
+  square: "aspect-square",
+  portrait: "aspect-[3/4]",
+  landscape: "aspect-[4/3]",
+  wide: "aspect-[16/9]",
+  tall: "aspect-[2/3]",
+  cinema: "aspect-[21/9]",
+}[aspect];
+
+const roundedClass = {
+  none: "rounded-none",
+  sm: "rounded-sm",
+  md: "rounded-md",
+  lg: "rounded-lg",
+  xl: "rounded-xl",
+}[rounded];
+---
+<div
+  class:list={["photo-placeholder", aspectClass, roundedClass, className]}
+  role="img"
+  aria-label={label}
+>
+  <div class="photo-placeholder-label">
+    <span class="block text-eyebrow text-stone-500 mb-1">Photo placeholder</span>
+    <span class="block italic text-stone-700">{label}</span>
+  </div>
+</div>

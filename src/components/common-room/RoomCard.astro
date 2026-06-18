@@ -1,0 +1,54 @@
+---
+// src/components/common-room/RoomCard.astro
+// A room preview card. Used on the rooms index and the home page.
+import type { CollectionEntry } from "astro:content";
+import Placeholder from "./Placeholder.astro";
+
+interface Room {
+  slug: string;
+  name: string;
+  artist: string;
+  oneLine: string;
+  blurb: string;
+  photoLabel: string;
+  category: string;
+  priceFrom: number;
+}
+
+interface Props {
+  room: Room;
+  variant?: "default" | "compact";
+}
+
+const { room, variant = "default" } = Astro.props;
+---
+<a
+  href={`/concept/common-room-sandhaven/rooms/${room.slug}/`}
+  class="group block bg-white rounded-lg overflow-hidden border border-stone-200 hover:border-stone-300 transition-all hover:shadow-lg hover:-translate-y-0.5"
+>
+  <Placeholder
+    label={room.photoLabel}
+    aspect={variant === "compact" ? "landscape" : "wide"}
+    rounded="none"
+  />
+  <div class:list={["p-6 md:p-7", variant === "compact" && "p-5"]}>
+    <p class="text-eyebrow text-stone-500 mb-2">{room.category}</p>
+    <h3 class="font-serif text-2xl md:text-3xl font-semibold text-stone-900 leading-tight group-hover:text-[var(--color-forest-800)] transition-colors">
+      {room.name}
+    </h3>
+    <p class="text-sm text-stone-500 italic mt-1 mb-3">
+      after the song by {room.artist}
+    </p>
+    <p class="text-stone-700 leading-relaxed mb-4">
+      {room.blurb}
+    </p>
+    <div class="flex items-center justify-between mt-auto pt-2">
+      <span class="text-sm font-medium text-[var(--color-forest-800)] group-hover:underline">
+        Stay in this room →
+      </span>
+      <span class="text-sm text-stone-500">
+        from ${room.priceFrom}
+      </span>
+    </div>
+  </div>
+</a>
