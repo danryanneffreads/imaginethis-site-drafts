@@ -1,0 +1,143 @@
+---
+// src/pages/concept/common-room-sandhaven/index.astro
+// The inn's landing page.
+import CommonRoomLayout from "../../../layouts/CommonRoomLayout.astro";
+import Placeholder from "../../../components/common-room/Placeholder.astro";
+import RoomCard from "../../../components/common-room/RoomCard.astro";
+import TownSpot from "../../../components/common-room/TownSpot.astro";
+import { rooms } from "../../../data/rooms";
+import { townPicks } from "../../../data/town-picks";
+
+const featuredRooms = rooms.slice(0, 3);
+const featuredPicks = townPicks.slice(0, 3);
+---
+<CommonRoomLayout
+  title="The Common Room at Sandhaven"
+  description="A small inn on the shore of Lake Michigan, in the college town of Sandhaven. Five rooms, each named for a song. Open year-round."
+>
+  <!-- Hero -->
+  <section class="relative">
+    <Placeholder
+      label="Common Room — front porch in winter, lake visible through the cedars"
+      aspect="cinema"
+      rounded="none"
+      class="!border-0"
+    />
+    <div class="absolute inset-0 flex items-end">
+      <div class="container-wide pb-12 md:pb-20 text-[var(--color-cream)]">
+        <p class="text-eyebrow text-stone-100/90 mb-3">Sandhaven, Michigan · on the lake</p>
+        <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-medium leading-[1.02] mb-6 max-w-3xl">
+          A small inn<br />on the lake.
+        </h1>
+        <p class="text-lg md:text-xl max-w-2xl mb-8 text-stone-100/90 leading-relaxed">
+          Five rooms, each named for a song. A common room, a quiet street,
+          and a town that stays interesting all year.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/concept/common-room-sandhaven/rooms/" class="btn-primary bg-[var(--color-cream)] !text-[var(--color-forest-900)] hover:!bg-white">
+            See the rooms
+          </a>
+          <a href="/concept/common-room-sandhaven/visit/" class="btn-secondary !border-[var(--color-cream)] !text-[var(--color-cream)] hover:!bg-[var(--color-cream)] hover:!text-[var(--color-forest-900)]">
+            Stay with us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Innkeeper intro -->
+  <section class="py-24 md:py-32">
+    <div class="container-wide max-w-3xl">
+      <p class="text-eyebrow mb-4">A note from the innkeepers</p>
+      <h2 class="font-serif text-3xl md:text-4xl font-semibold text-stone-900 leading-tight mb-8">
+        We're Mary and Sam. We bought the old Whitfield House on Cedar Street
+        in 2018 and spent two winters making it the kind of place we always
+        wanted to stay.
+      </h2>
+      <p class="text-lg text-stone-700 leading-relaxed mb-6">
+        The Common Room has five rooms. We named them for songs, because songs
+        are how we think about the kind of place we wanted to make. A room
+        should be a tune you can settle into.
+      </p>
+      <p class="text-lg text-stone-700 leading-relaxed">
+        We're open year-round. We make breakfast in the morning. We light fires
+        in the evening. We don't have a TV in any of the rooms, and we don't
+        have an app. If you stay with us, we'll be here.
+      </p>
+    </div>
+  </section>
+
+  <!-- Rooms teaser -->
+  <section class="py-20 md:py-28 border-t border-stone-200">
+    <div class="container-wide">
+      <div class="flex items-end justify-between mb-12 flex-wrap gap-4">
+        <div>
+          <p class="text-eyebrow mb-3">Five rooms</p>
+          <h2 class="font-serif text-3xl md:text-4xl font-semibold text-stone-900">
+            Each named for a song.
+          </h2>
+        </div>
+        <a href="/concept/common-room-sandhaven/rooms/" class="text-sm font-medium text-[var(--color-forest-800)] hover:underline">
+          See all five rooms →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        {featuredRooms.map((room) => <RoomCard room={room} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Town teaser -->
+  <section class="py-20 md:py-28 bg-stone-100/60 border-t border-stone-200">
+    <div class="container-wide">
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 lg:gap-20">
+        <div>
+          <p class="text-eyebrow mb-3">Our town, in our words</p>
+          <h2 class="font-serif text-3xl md:text-4xl font-semibold text-stone-900 leading-tight mb-6">
+            Sandhaven, on the lake.
+          </h2>
+          <p class="text-stone-700 leading-relaxed mb-6">
+            A town of about twelve thousand people, give or take the semester.
+            The university is the largest thing on the map. The pier is the
+            second largest. The dunes, fifteen minutes north, are the third.
+          </p>
+          <a href="/concept/common-room-sandhaven/our-town/" class="btn-secondary">
+            Read about our town
+          </a>
+        </div>
+        <div>
+          {featuredPicks.map((pick) => (
+            <TownSpot
+              number={pick.number}
+              title={pick.title}
+              category={pick.category}
+              body={pick.body}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-24 md:py-32 border-t border-stone-200">
+    <div class="container-wide max-w-2xl text-center">
+      <p class="text-eyebrow mb-4">Year-round, on the lake</p>
+      <h2 class="font-serif text-3xl md:text-4xl font-semibold text-stone-900 leading-tight mb-6">
+        Come for a weekend. Stay for the town.
+      </h2>
+      <p class="text-lg text-stone-700 leading-relaxed mb-10">
+        We're a small inn and we keep the calendar close. If you'd like to
+        stay, write to us and we'll find a room for you.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/concept/common-room-sandhaven/visit/" class="btn-primary">
+          Plan your visit
+        </a>
+        <a href="mailto:hello@commonroomsandhaven.example" class="btn-secondary">
+          Write to us
+        </a>
+      </div>
+    </div>
+  </section>
+</CommonRoomLayout>

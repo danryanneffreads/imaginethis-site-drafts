@@ -1,0 +1,23 @@
+{
+  "name": "imaginethis-site-drafts",
+  "description": "Staging repo for concept sites. Not connected to Cloudflare.",
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "clean": "node -e \"try{require('fs').rmSync('.astro',{recursive:true,force:true});require('fs').rmSync('dist',{recursive:true,force:true});}catch(e){}\""
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "4.1.18",
+    "astro": "^6.3.7",
+    "tailwindcss": "4.1.18"
+  },
+  "devDependencies": {
+    "wrangler": "^4.94.0"
+  }
+}

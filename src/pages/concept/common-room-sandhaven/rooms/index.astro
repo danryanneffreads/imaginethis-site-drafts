@@ -1,0 +1,45 @@
+---
+// src/pages/concept/common-room-sandhaven/rooms/index.astro
+import CommonRoomLayout from "../../../../layouts/CommonRoomLayout.astro";
+import RoomCard from "../../../../components/common-room/RoomCard.astro";
+import { rooms } from "../../../../data/rooms";
+---
+<CommonRoomLayout
+  title="The Rooms"
+  description="Five rooms at The Common Room, each named for a song. Bridge Over Troubled Water, Here Comes the Sun, Harvest Moon, Come On Up to the House, River."
+>
+  <section class="py-20 md:py-28">
+    <div class="container-wide">
+      <div class="max-w-3xl mb-16">
+        <p class="text-eyebrow mb-3">Five rooms</p>
+        <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-semibold text-stone-900 leading-[1.05] mb-6">
+          Each named for a song.
+        </h1>
+        <p class="text-lg md:text-xl text-stone-700 leading-relaxed">
+          The rooms aren't themed. They're tuned. Each one is a different
+          instrument — a different time of day, a different speed. Pick the
+          one that sounds like the trip you want to take.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        {rooms.map((room) => <RoomCard room={room} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 md:py-24 border-t border-stone-200 bg-stone-100/60">
+    <div class="container-wide max-w-2xl text-center">
+      <h2 class="font-serif text-2xl md:text-3xl font-semibold text-stone-900 mb-4">
+        Not sure which to pick?
+      </h2>
+      <p class="text-stone-700 leading-relaxed mb-8">
+        Write to us. Tell us when you're thinking of coming, what kind of
+        trip you have in mind, and whether you sleep warm or cool. We'll
+        point you to the right room.
+      </p>
+      <a href="mailto:hello@commonroomsandhaven.example" class="btn-primary">
+        Write to us
+      </a>
+    </div>
+  </section>
+</CommonRoomLayout>

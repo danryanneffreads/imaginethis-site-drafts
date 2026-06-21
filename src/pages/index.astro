@@ -1,0 +1,40 @@
+---
+// src/pages/index.astro
+// Drafts index — a simple launcher for the concept site(s) in this repo.
+import CommonRoomLayout from "../layouts/CommonRoomLayout.astro";
+---
+<CommonRoomLayout
+  title="ImagineThis.Site Drafts"
+  description="Concept sites in progress. Not connected to Cloudflare."
+>
+  <section class="py-24 md:py-32">
+    <div class="container-wide max-w-3xl text-center">
+      <p class="text-eyebrow mb-3">Staging</p>
+      <h1 class="font-serif text-5xl md:text-6xl font-semibold text-stone-900 mb-6 leading-[1.05]">
+        ImagineThis.Site Drafts
+      </h1>
+      <p class="text-lg md:text-xl text-stone-600 leading-relaxed mb-12">
+        Concept sites in progress. Not connected to Cloudflare.
+        Nothing here goes live until it's promoted to the production repo.
+      </p>
+      <div class="grid gap-6">
+        <a
+          href="/concept/common-room-sandhaven/"
+          class="block p-8 md:p-10 bg-white rounded-lg border border-stone-200 hover:border-stone-300 transition-all hover:shadow-lg text-left"
+        >
+          <p class="text-eyebrow mb-3">Concept site</p>
+          <h2 class="font-serif text-2xl md:text-3xl font-semibold text-stone-900 mb-2">
+            The Common Room at Sandhaven
+          </h2>
+          <p class="text-stone-600 leading-relaxed mb-4">
+            A small inn on the shore of Lake Michigan, in the college town of
+            Sandhaven. Five rooms, each named for a song. Open year-round.
+          </p>
+          <span class="text-sm font-medium text-[var(--color-forest-800)]">
+            Open the concept site →
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+</CommonRoomLayout>

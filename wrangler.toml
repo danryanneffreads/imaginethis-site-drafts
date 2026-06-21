@@ -1,0 +1,6 @@
+# Not connected to Cloudflare Pages.
+# This repo is for concept-site drafts only. To deploy a concept, copy
+# the relevant files into the production repo (imaginethis-site) and push
+# from there. See README.md for the full promotion flow.
+name = "imaginethis-site-drafts"
+type = "javascript"
