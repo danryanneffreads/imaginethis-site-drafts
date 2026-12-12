@@ -1,0 +1,34 @@
+<button type="button" class="imagine-theme-toggle" data-imagine-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch light/dark mode">
+  <svg class="imagine-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+  <svg class="imagine-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+</button>
+<style>
+  .imagine-theme-toggle { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: 0 0 auto; border-radius: .375rem; color: inherit; background: transparent; cursor: pointer; }
+  .imagine-theme-toggle:hover { background: rgb(128 128 128 / 15%); }
+  .imagine-theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  svg { width: 1.25rem; height: 1.25rem; }
+  .imagine-sun { display: none; }
+  :global(.dark) .imagine-sun { display: block; }
+  :global(.dark) .imagine-moon { display: none; }
+</style>
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll('[data-imagine-theme-toggle]');
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const getSaved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+    const apply = (dark) => {
+      root.classList.toggle('dark', dark);
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(dark)));
+    };
+    const sync = () => { const saved = getSaved(); apply(saved === 'dark' || (saved !== 'light' && system.matches)); };
+    sync();
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const dark = !root.classList.contains('dark');
+      apply(dark);
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+    }));
+    window.addEventListener('storage', event => { if (event.key === 'theme' || event.key === null) sync(); });
+    system.addEventListener('change', () => { if (!getSaved()) sync(); });
+  })();
+</script>

@@ -50,3 +50,7 @@ Two-repo model:
 The sandbox is where Machine builds and where Dan iterates before
 promoting a concept. The two never auto-sync. There is no path from
 this repo to the live site except a deliberate file copy.
+
+## Shared concept framework
+
+New concepts use `src/layouts/ConceptLayout.astro` with named `header`, `footer`, and optional `head` slots. The shared `ConceptBar` identifies fictional sites and provides the return link. `ThemeToggle` is the only theme control; use `theme={false}` for intentionally light-only designs. The Common Room now uses the shared wrapper without changing its palette. See [AGENTS.md](AGENTS.md). When promoting a concept, include its required data, imagery and styles (do not replace production global CSS); remove the draft-specific return URL override.

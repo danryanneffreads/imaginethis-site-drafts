@@ -1,0 +1,18 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ConceptBar from '../components/ConceptBar.astro';
+interface Props {
+  title?: string; description?: string; image?: string;
+  status?: 'draft' | 'published' | 'unpublished'; noindex?: boolean;
+  privatePreview?: boolean; business?: string; theme?: boolean;
+  bodyClass?: string; mainClass?: string; returnHref?: string;
+}
+const { privatePreview = false, business, theme = true, returnHref, noindex = true, ...rest } = Astro.props;
+---
+<BaseLayout {...rest} {theme} {noindex}>
+  <slot name="head" slot="head" />
+  <ConceptBar slot="chrome" {privatePreview} {business} {theme} {returnHref} />
+  <slot name="header" slot="header" />
+  <slot />
+  <slot name="footer" slot="footer" />
+</BaseLayout>
