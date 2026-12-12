@@ -1,0 +1,20 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+interface Props { privatePreview?: boolean; business?: string; theme?: boolean; returnHref?: string; }
+const { privatePreview = false, business, theme = true, returnHref = '/#concepts' } = Astro.props;
+---
+<div class="imagine-concept-bar" role="region" aria-label="ImagineThis concept identification">
+  <div class="imagine-concept-inner">
+    <a href={returnHref} aria-label="Return to ImagineThis.Site concepts">ImagineThis.Site</a>
+    <p>{privatePreview ? 'Unlisted concept preview — not a live website' : 'Fictional concept site — not a real business or event'}{privatePreview && business ? ` · ${business}` : ''}</p>
+    {theme && <ThemeToggle />}
+  </div>
+</div>
+<style>
+  .imagine-concept-bar { background: #eef2ff; color: #312e81; border-bottom: 1px solid #c7d2fe; font: 500 .875rem/1.4 system-ui, sans-serif; }
+  .imagine-concept-inner { max-width: 80rem; margin-inline: auto; padding: .25rem 1rem; min-height: 3rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+  a { font-weight: 700; text-decoration: underline; text-underline-offset: .18em; color: inherit; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  p { flex: 1 1 12rem; margin: 0; }
+  :global(.dark) .imagine-concept-bar { background: #1e1b4b; color: #e0e7ff; border-color: #4338ca; }
+</style>

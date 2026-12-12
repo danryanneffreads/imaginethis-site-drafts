@@ -1,0 +1,109 @@
+---
+// Shared document shell. Site and concept chrome are supplied by slots.
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  status?: 'draft' | 'published' | 'unpublished';
+  noindex?: boolean;
+
+  theme?: boolean;
+  bodyClass?: string;
+  mainClass?: string;
+}
+
+const {
+  title = 'ImagineThis.Site - Websites Built on How You Serve',
+  description = 'Your website is part of your business operations. When it reflects how you actually serve people, everything gets easier.',
+  image,
+  status = 'published',
+  noindex = false,
+
+  theme = true,
+  bodyClass = 'min-h-screen bg-white text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100',
+  mainClass = '',
+} = Astro.props;
+
+const isUnpublished = status === 'unpublished';
+const canonical = Astro.url?.href ?? 'https://imaginethis.site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'ImagineThis.Site',
+  url: canonical,
+  publisher: { '@type': 'Person', name: 'Dan Neff' }
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Keep charset first to ensure correct parsing -->
+    <meta charset="utf-8" />
+    <!-- Defensive: explicitly declare UTF-8 via http-equiv as well -->
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <!-- Fix mobile scaling globally -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Let the UA know we support dark mode colors for form controls, etc. -->
+    <meta name="color-scheme" content={theme ? "light dark" : "light"} />
+    <!-- Theme colors (optional polish) -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+
+    <!-- Apply saved theme ASAP to avoid a flash -->
+    {theme && <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const useDark = saved === 'dark' || (saved !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', useDark);
+        } catch (e) {}
+      })();
+    </script>}
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {(noindex || isUnpublished) && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={image} />}
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {image && <meta name="twitter:image" content={image} />}
+
+    <!-- Structured data -->
+    <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-blue-700 focus:px-3 focus:py-2 focus:text-white"
+    >
+      Skip to content
+    </a>
+
+    <slot name="chrome" />
+    <slot name="header" />
+    <main id="main" class={mainClass}>
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>
